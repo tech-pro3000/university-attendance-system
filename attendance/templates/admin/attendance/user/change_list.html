@@ -1,0 +1,11 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools-items %}
+  <li>
+    <a href="{% url 'admin:attendance_user_import_students' %}" class="addlink">Import students CSV</a>
+  </li>
+  <li>
+    <a href="{% url 'admin:attendance_user_import_lecturers' %}" class="addlink">Import lecturers CSV</a>
+  </li>
+  {{ block.super }}
+{% endblock %}
