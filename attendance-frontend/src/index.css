@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-forest-950: #0a1f14;
+  --color-forest-900: #0d2818;
+  --color-forest-800: #0f3d24;
+  --color-forest-700: #14532d;
+  --color-forest-600: #1a6b3a;
+  --color-forest-500: #22874a;
+  --color-cream: #f6f3ea;
+  --color-cream-dim: #ece7d9;
+  --color-amber: #d4a441;
+  --color-coral: #e07856;
+  --color-ink: #1a1f1c;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", Consolas, monospace;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+  --shadow-green: 0 4px 14px rgba(20,83,45,0.25);
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(34,135,74,0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(34,135,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,135,74,0); }
+}
+
+.qr-placeholder {
+  background: repeating-conic-gradient(var(--color-ink) 0% 25%, transparent 0% 50%) 50% / 12px 12px;
+}
+
+.dark .qr-placeholder {
+  background: repeating-conic-gradient(var(--color-cream) 0% 25%, transparent 0% 50%) 50% / 12px 12px;
+}
