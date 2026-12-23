@@ -395,4 +395,5 @@ def active_sessions_for_student(request):
     """GET /api/students/active-sessions - sessions currently open for the logged-in student's courses."""
     course_ids = Enrollment.objects.filter(student=request.user).values_list("course_id", flat=True)
     sessions = Session.objects.filter(course_id__in=course_ids, status=Session.Status.ACTIVE)
+    sessions = [s for s in sessions if s.end_time >= timezone.now()]
     return Response(SessionSerializer(sessions, many=True).data)

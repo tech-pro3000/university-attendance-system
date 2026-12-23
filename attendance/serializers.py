@@ -50,6 +50,16 @@ class SessionSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["lecturer", "status"]
 
+    def validate(self, attrs):
+        request = self.context.get("request")
+        course = attrs.get("course")
+        if request is not None and course is not None:
+            if not CourseLecturer.objects.filter(lecturer=request.user, course=course).exists():
+                raise serializers.ValidationError(
+                    {"course": "You are not assigned to teach this course."}
+                )
+        return attrs
+
 
 class SignInQRCodeSerializer(serializers.ModelSerializer):
     class Meta:
